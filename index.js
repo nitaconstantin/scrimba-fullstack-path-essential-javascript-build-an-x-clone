@@ -1,6 +1,7 @@
 import { tweetsData } from './data.js'
 const tweetInput = document.getElementById('tweet-input')
 const tweetBtn = document.getElementById('tweet-btn')
+const feedDiv = document.getElementById('feed')
 
 tweetBtn.addEventListener('click', function(){
     console.log(tweetInput.value)
@@ -40,7 +41,20 @@ Challenge:
     return feedHtml;
 }
 
-console.log(getFeedHtml());
+function render(){
+   /*
+Challenge:
+1. Take control of the ‘feed’ div.
+2. Render the HTML returned by the getFeedHtml 
+   function to the 'feed' div. 
+   See if you can do this with just one line of code!
+*/
+feedDiv.innerHTML = getFeedHtml();
+
+}
+
+// call render
+render();
 
 
 
