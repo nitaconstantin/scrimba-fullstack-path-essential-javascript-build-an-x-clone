@@ -9,7 +9,18 @@ tweetBtn.addEventListener('click', function(){
 document.addEventListener('click', function(e){
     if(e.target.dataset.like){
       handleLikeClick(e.target.dataset.like)
+    }else if(e.target.dataset.retweet){
+      handleRetweetClick(e.target.dataset.retweet)
     }
+
+    /*
+Challenge:
+1. Make this eventListener call "handleRetweetClick" 
+   when the retweet icon is clicked, passing in the
+   uuid from that tweet.  
+*/
+
+
 
 })
 
@@ -18,9 +29,45 @@ function handleLikeClick(tweetId){
       const targetTweetObj = tweetsData.filter(function(tweet){
          return tweet.uuid === tweetId;
       })[0]
-      targetTweetObj.likes++;
+
+      if(targetTweetObj.isLiked){
+         
+         targetTweetObj.likes--;
+      }else{
+        
+         targetTweetObj.likes++;
+      }
+      targetTweetObj.isLiked = !targetTweetObj.isLiked;
+
       render();
 }
+
+function handleRetweetClick(retweetId){
+   /*
+      Challenge:
+      2. Find the retweeted tweet's object in tweetsData 
+         and save it to a const.
+      3. Increment or decrement the retweet count of the 
+         tweet and flip its isRetweeted boolean.
+      4. Call the render function.  
+   */ 
+   
+   const targetRetweetObj = tweetsData.filter(function(retweet){
+      return retweet.uuid === retweetId; 
+   })[0]
+
+   if(targetRetweetObj.isRetweeted){
+      targetRetweetObj.retweets--
+   }else{
+      targetRetweetObj.retweets++
+   }
+
+   targetRetweetObj.isRetweeted = !targetRetweetObj.isRetweeted;
+   render();
+   
+}
+
+
 
 function getFeedHtml(){
     let feedHtml = ``
