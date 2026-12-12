@@ -1,10 +1,5 @@
 import { tweetsData } from './data.js'
-const tweetInput = document.getElementById('tweet-input')
-const tweetBtn = document.getElementById('tweet-btn')
 
-tweetBtn.addEventListener('click', function(){
-    console.log(tweetInput.value)
-})
 
 document.addEventListener('click', function(e){
     if(e.target.dataset.like){
@@ -13,7 +8,15 @@ document.addEventListener('click', function(e){
       handleRetweetClick(e.target.dataset.retweet)
     }else if(e.target.dataset.reply){
       handleReplyClick(e.target.dataset.reply)
+    }else if(e.target.id === 'tweet-btn'){
+      handleTweetBtnClick();
     }
+
+    /*
+Challenge:
+1. Add an else if so that if the Tweet button
+   is clicked, handleTweetBtnClick is called.
+*/ 
 })
 
 function handleLikeClick(tweetId){
@@ -54,6 +57,11 @@ function handleRetweetClick(retweetId){
 
 function handleReplyClick(replyId){
    document.getElementById(`replies-${replyId}`).classList.toggle('hidden')
+}
+
+function handleTweetBtnClick(){
+  const tweetInput = document.getElementById('tweet-input')
+   console.log(tweetInput.value)
 }
 
 
