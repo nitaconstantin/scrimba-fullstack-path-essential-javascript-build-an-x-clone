@@ -20,13 +20,34 @@ Challenge:
 })
 
 function handleLikeClick(tweetId){
-/*
-Challenge:
-2. handleLikeClick should take in a parameter. 
-   You can call this parameter 'tweetId'. For 
-   now just log out tweetId.
-*/
-   console.log(tweetId)
+    /*
+      Challenge:
+      1. Iterate over tweetsData and use the uuid 
+         saved in tweetId to identify the liked
+         tweet's object. Save that object to a 
+         new const called 'targetTweetObj'.
+      ⚠️ targetTweetObj should hold an object, NOT
+         an array.
+      2. Increment targetTweetObj's 'likes' count 
+         by 1.
+      3. Log out targetTweetObj.
+    */
+      // version 1
+      // let targetTweetObj = ''
+      // tweetsData.forEach(function(tweet){
+      //    if(tweet.uuid === tweetId){
+      //       targetTweetObj = tweet
+      //    }
+      // })
+
+      // targetTweetObj.likes++;
+      // console.log(targetTweetObj);
+      // version 2
+      const targetTweetObj = tweetsData.filter(function(tweet){
+         return tweet.uuid === tweetId;
+      })[0]
+      targetTweetObj.likes++;
+      console.log(targetTweetObj);
 }
 
 function getFeedHtml(){
