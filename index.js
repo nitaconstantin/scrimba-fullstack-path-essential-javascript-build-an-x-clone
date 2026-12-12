@@ -12,16 +12,6 @@ document.addEventListener('click', function(e){
     }else if(e.target.dataset.retweet){
       handleRetweetClick(e.target.dataset.retweet)
     }
-
-    /*
-Challenge:
-1. Make this eventListener call "handleRetweetClick" 
-   when the retweet icon is clicked, passing in the
-   uuid from that tweet.  
-*/
-
-
-
 })
 
 function handleLikeClick(tweetId){
@@ -66,14 +56,6 @@ function getFeedHtml(){
     let feedHtml = ``
     
     tweetsData.forEach(function(tweet){
-      /*
-Challenge:
-1. Use an if statement to set the value of 
-   'likeIconClass' to the string 'liked' 
-   if the tweet has been liked. 
-2. In the like icon tag, add 'likeIconClass' 
-   to the list of classes.
-*/   
 
       let likeIconClass = ''
       if(tweet.isLiked){
@@ -82,17 +64,45 @@ Challenge:
          likeIconClass = ''
       }
 
-/*Challenge:
-1. Use an if statement to set the value of 
-   'retweetIconClass' to the string 
-   'retweeted' if the tweet has been retweeted. 
-2. In the retweet icon tag, add 'retweetIconClass' 
-   to the list of classes.
-*/  
       let retweetIconClass = ''
       if(tweet.isRetweeted){
          retweetIconClass = 'retweeted'
       }
+
+      let repliesHtml = ''
+      tweet.replies.forEach(function(reply){
+         repliesHtml += `
+               <div class="tweet-reply">
+                  <div class="tweet-inner">
+                     <img src="${reply.profilePic}" class="profile-pic">
+                           <div>
+                              <p class="handle">${reply.handle}</p>
+                              <p class="tweet-text">${reply.tweetText}</p>
+                           </div>
+                     </div>
+               </div>
+         `
+      })
+
+      /*
+Challenge:
+1. If a tweet has replies, iterate through the replies
+   and wrap each one in the HTML template provided below. 
+   Make sure to replace words in UPPERCASE with data from 
+   the tweet. On each iteration, add this HTML to repliesHtml.
+   
+<div class="tweet-reply">
+    <div class="tweet-inner">
+        <img src="PROFILE PIC" class="profile-pic">
+            <div>
+                <p class="handle">HANDLE</p>
+                <p class="tweet-text">TWEET TEXT</p>
+            </div>
+        </div>
+</div>
+*/
+
+
 
         feedHtml += `
 <div class="tweet">
@@ -122,6 +132,9 @@ Challenge:
                 </span>
             </div>   
         </div>            
+    </div>
+    <div class="" id="replies-${tweet.uuid}">
+        ${repliesHtml}
     </div>
 </div>
 `
