@@ -74,12 +74,15 @@ function handleTweetBtnClick(){
          the profile pic scrimbalogo.png can be hard-coded.
    */ 
    const newTweet = {
-        profilePic: 'images/scrimbalogo.png',
+        handle: `@Scrimba`,
+        profilePic: `images/scrimbalogo.png`,
         likes: 0,
         retweets: 0,
-        tweetText : tweetInput.value,
+        tweetText: tweetInput.value,
         replies: [],
-        uuid : uuidv4(),
+        isLiked: false,
+        isRetweeted: false,
+        uuid: uuidv4(),
         
     }
     
