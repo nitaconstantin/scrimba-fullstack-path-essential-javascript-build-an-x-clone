@@ -1,4 +1,5 @@
 import { tweetsData } from './data.js'
+import {v4 as uuidv4} from 'https://jspm.dev/uuid'
 
 
 document.addEventListener('click', function(e){
@@ -62,6 +63,27 @@ function handleReplyClick(replyId){
 function handleTweetBtnClick(){
   const tweetInput = document.getElementById('tweet-input')
    console.log(tweetInput.value)
+   /*
+      Challenge:
+      1. When the Tweet button is clicked, log out an object
+         for a new tweet. Make sure you include the text of 
+         the tweet (how can you get that?) and a unique 
+         identifier using uuidjs.
+         
+         The handle @Scrimba (or whatever you prefer) and 
+         the profile pic scrimbalogo.png can be hard-coded.
+   */ 
+   const newTweet = {
+        profilePic: 'images/scrimbalogo.png',
+        likes: 0,
+        retweets: 0,
+        tweetText : tweetInput.value,
+        replies: [],
+        uuid : uuidv4(),
+        
+    }
+    
+    console.log(newTweet);
 }
 
 
