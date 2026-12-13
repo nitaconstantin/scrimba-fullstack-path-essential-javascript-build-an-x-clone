@@ -62,17 +62,13 @@ function handleReplyClick(replyId){
 
 function handleTweetBtnClick(){
   const tweetInput = document.getElementById('tweet-input')
-   console.log(tweetInput.value)
-   /*
-      Challenge:
-      1. When the Tweet button is clicked, log out an object
-         for a new tweet. Make sure you include the text of 
-         the tweet (how can you get that?) and a unique 
-         identifier using uuidjs.
-         
-         The handle @Scrimba (or whatever you prefer) and 
-         the profile pic scrimbalogo.png can be hard-coded.
-   */ 
+
+  /*
+Challenge:
+1. Add the new tweet object to 'tweetsData'
+   and make it render at the top of the feed. 
+*/ 
+
    const newTweet = {
         handle: `@Scrimba`,
         profilePic: `images/scrimbalogo.png`,
@@ -84,9 +80,11 @@ function handleTweetBtnClick(){
         isRetweeted: false,
         uuid: uuidv4(),
         
-    }
+   }
+
+   tweetsData.unshift(newTweet);
+   render()
     
-    console.log(newTweet);
 }
 
 
