@@ -63,27 +63,31 @@ function handleReplyClick(replyId){
 function handleTweetBtnClick(){
   const tweetInput = document.getElementById('tweet-input')
 
-  /*
+/*
 Challenge:
-1. Add the new tweet object to 'tweetsData'
-   and make it render at the top of the feed. 
-*/ 
+1. No empty tweets!
+2. Clear the textarea after tweeting!
+*/
+   if(tweetInput.value !== ''){
+      const newTweet = {
+         handle: `@Scrimba`,
+         profilePic: `images/scrimbalogo.png`,
+         likes: 0,
+         retweets: 0,
+         tweetText: tweetInput.value,
+         replies: [],
+         isLiked: false,
+         isRetweeted: false,
+         uuid: uuidv4(),
+         
+      }
 
-   const newTweet = {
-        handle: `@Scrimba`,
-        profilePic: `images/scrimbalogo.png`,
-        likes: 0,
-        retweets: 0,
-        tweetText: tweetInput.value,
-        replies: [],
-        isLiked: false,
-        isRetweeted: false,
-        uuid: uuidv4(),
-        
-   }
+      tweetsData.unshift(newTweet);
+      render()
 
-   tweetsData.unshift(newTweet);
-   render()
+      }
+
+      tweetInput.value = '';
     
 }
 
